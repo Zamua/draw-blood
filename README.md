@@ -20,5 +20,3 @@ node dev/play.mjs <scenario> 951x669 /tmp/prefix_      # add t to the size for t
 ```
 
 The scenarios are in `scenarios/` and run the real page against a stand-in rooms server. They need Playwright with Chromium. Some scripts expect the work folder to be `/home/user/stick/game`.
-
-`src/hearthsync.min.js` is built from [hearthsync](https://github.com/Zamua/hearthsync) through `node/hs-entry.ts`.
