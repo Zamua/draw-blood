@@ -2,8 +2,6 @@
 
 A 2D stick figure action game for the browser, on laptop and phone, alone or with a friend over the internet.
 
-Play: https://98hbp26k.hostthis.dev
-
 `dev/DESIGN.md` holds the design and **every spoiler**.
 
 ## Build
