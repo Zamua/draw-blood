@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Draw Blood</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#FCFBF5">
+<meta name="apple-mobile-web-app-title" content="Draw Blood"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FCFBF5'/%3E%3Ccircle cx='17' cy='16' r='10' fill='%23111'/%3E%3Cpath d='M7 13q10-3 20 0v4q-10-3-20 0z' fill='%23E3262E'/%3E%3Cpath d='M8 14L1 9l3 9z' fill='%23E3262E'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Gochi Hand";src:url(fonts/gochi.woff2)}@font-face{font-family:"Share Tech Mono";src:url(fonts/mono.woff2)}@font-face{font-family:"Overpass";font-weight:600 900;src:url(fonts/overpass.woff2)}@font-face{font-family:"IM Fell English";font-style:italic;src:url(fonts/fell.woff2)}@font-face{font-family:"IM Fell English";src:url(fonts/fell.woff2)}@font-face{font-family:"Yuji Boku";src:url(fonts/yuji.woff2)}
+html,body{margin:0;height:100%;background:#FCFBF5;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{position:fixed;inset:0}
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}body{position:relative;inset:auto}}
+#full{position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:none;outline:none}
+#safe{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
+.field{position:fixed;box-sizing:border-box;border:3px solid #111;border-radius:12px;background:#fff;color:#111;font-family:"Share Tech Mono",monospace;text-align:center;padding:0 12px;outline:none;-webkit-user-select:text;user-select:text;touch-action:auto;-webkit-touch-callout:default}
+.field:focus{border-color:#1E7BE0}.field::placeholder{color:#8b8878}
+#boot{position:fixed;inset:0;background:#FCFBF5}
+</style></head>
+<body><div id="safe"></div><div id="full"></div><canvas id="game"></canvas><div id="boot"></div><script src="game.js"></script></body></html>

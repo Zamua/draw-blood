@@ -1,0 +1,11 @@
+// node dev/play.mjs dev/icon.mjs 1024x1024 : draws the app icons into pwa/
+import fs from 'fs';
+export default async ({ page }) => {
+  const p = await page({ w: 1024, h: 1024 }); const out = await p.evaluate(async () => {
+    const { ribbon, curve } = Rig, { circ, seg } = Worlds, draw = (px, m) => { const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); x.scale(px / 1024, px / 1024); x.fillStyle = '#FCFBF5'; x.fillRect(0, 0, 1024, 1024); x.strokeStyle = '#A7CDEB'; x.lineWidth = 9; for (let y = 148; y < 1024; y += 146) seg(x, 0, y, 1024, y); x.strokeStyle = '#F2959A'; x.lineWidth = 9; seg(x, 128, 0, 128, 1024); x.translate(512, 512); x.scale(m, m); x.lineCap = 'round';
+      const head = (X, Y, R, col, f) => { x.save(); x.translate(X, Y); x.rotate(f * .1); x.fillStyle = col; for (const k of [0, 1]) ribbon(x, curve([-f * R * .85, -R * .3], [-f * R * 1.3, -R * (.62 - k * .5)], [-f * R * (1.62 - k * .16), -R * (.2 - k * .62)]), u => R * .16 - u * R * .1); circ(x, 0, 0, R); x.fillStyle = '#111'; x.fill(); x.save(); circ(x, 0, 0, R + 1); x.clip(); x.fillStyle = col; x.fillRect(-R - 9, -R * .56, R * 2 + 18, R * .46); x.restore(); circ(x, -f * R * .95, -R * .32, R * .13); x.fillStyle = col; x.fill(); x.fillStyle = '#fff'; for (const q of [.2, .62]) { x.beginPath(); x.ellipse(f * R * q, R * .16, R * .1, R * .16, 0, 0, 7); x.fill(); } x.strokeStyle = '#fff'; x.lineWidth = R * .075; seg(x, f * R * .02, -R * .06, f * R * .32, R * .03); seg(x, f * R * .84, -R * .06, f * R * .52, R * .03); x.restore(); };
+      x.fillStyle = '#D3121B'; x.strokeStyle = '#D3121B'; for (const [a, r0, r1] of [[-1.57, 60, 190], [-1.1, 70, 150], [-2.04, 70, 150], [1.57, 60, 190], [1.1, 70, 150], [2.04, 70, 150]]) { x.lineWidth = 22; seg(x, Math.cos(a) * r0, 10 + Math.sin(a) * (r0 + 130), Math.cos(a) * r1 * 1.1, 10 + Math.sin(a) * (r1 + 170)); }
+      head(-196, 14, 196, '#E3262E', 1); head(196, 14, 196, '#1E7BE0', -1); return c.toDataURL('image/png').split(',')[1]; };
+    return { 180: draw(180, 1), 192: draw(192, 1), 512: draw(512, 1), mask: draw(512, .8) };
+  }); for (const k in out) fs.writeFileSync('/home/user/stick/game/pwa/icon-' + k + '.png', Buffer.from(out[k], 'base64'));
+};

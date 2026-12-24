@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi.woff2)}@font-face{font-family:"Share Tech Mono";src:url(../fonts/mono.woff2)}@font-face{font-family:"Overpass";font-weight:600 900;src:url(../fonts/overpass.woff2)}@font-face{font-family:"IM Fell English";font-style:italic;src:url(../fonts/fell.woff2)}@font-face{font-family:"IM Fell English";src:url(../fonts/fell.woff2)}@font-face{font-family:"Yuji Boku";src:url(../fonts/yuji.woff2)}body{margin:0;background:#444}canvas{display:inline-block;margin:3px}</style><body>
+<script src="../src/rig.js"></script><script src="../src/figure.js"></script><script src="../src/worlds.js"></script><script src="../src/art.js"></script><script src="../src/art2.js"></script><script src="../src/world.js"></script><script src="../src/view.js"></script>
+<script>
+const q=new URLSearchParams(location.search),pts=q.get('p').split(';').map(s=>s.split(',').map(Number)),K=+(q.get('k')||.45),Z=+(q.get('z')||1);
+Promise.all(['30px "Gochi Hand"','15px "Share Tech Mono"','900 40px Overpass','40px "Yuji Boku"','italic 19px "IM Fell English"'].map(f=>document.fonts.load(f,'Ab1'))).then(()=>{
+ for(const [x,y] of pts){const c=document.createElement('canvas');c.width=1600*K;c.height=900*K;document.body.append(c);const g=c.getContext('2d');g.scale(K,K);const s={c:{x,y,z:Z},t:7,actors:[]};for(let i=0;i<3;i++){View.draw(g,s);s.t+=1}g.fillStyle='#d00';g.font='30px sans-serif';g.fillText(x+','+y,20,40)}
+ document.title='ready'})
+</script>

@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi.woff2)}@font-face{font-family:"Share Tech Mono";src:url(../fonts/mono.woff2)}@font-face{font-family:"Overpass";font-weight:600 900;src:url(../fonts/overpass.woff2)}@font-face{font-family:"IM Fell English";font-style:italic;src:url(../fonts/fell.woff2)}@font-face{font-family:"IM Fell English";src:url(../fonts/fell.woff2)}@font-face{font-family:"Yuji Boku";src:url(../fonts/yuji.woff2)}body{margin:0;background:#444}canvas{display:block}</style><body><canvas id=c></canvas>
+<script>
+const S=['rig','figure','worlds','art','art2','world','view','clips','gear','stage','moves','player','foes','bosses','story','game','bot','input'].concat((new URLSearchParams(location.search).get('x')||'').split(',').filter(Boolean));
+for(const s of S)document.write(`<script src="../src/${s}.js"><\/script>`);
+</script>
+<script>
+const cv=document.getElementById('c'),K=.6;let g;
+window.Icons=window.Icons||{item(){}};window.UI=window.UI||{pin(g){g.up()},key(){},tap(){}};
+const NOIN={read:()=>({mx:0}),none:()=>({mx:0,none:1}),clear(){}};
+window.T={
+ new(o={}){const s=freshSave();Object.assign(s,o.save||{});g=window.g=window.Game=new GameClass({save:s});g.begin();if(o.at){const m=g.me;m.x=o.at[0];m.y=o.at[1]??World.floorAt(o.at[0],-3000,0);m.safe=[m.x,m.y];if(g.bot){g.bot.x=m.x-90;g.bot.y=m.y}g.snap=true}return g},
+ goal:null,lead(x,y){T.goal={x:x??g.me.x+4000,y:y??null,state:'free',vx:0,vy:0,face:1,up:true};const b=new Bot(g,g.me,{lead:()=>{const q=T.goal;q.y=T.gy??(q.y0??World.floorAt(q.x,g.me.y-300,0));if(q.y>8e5)q.y=g.me.y;return q}});T.bot=b;T.inp={read:(G,me)=>b.think(1/60),none:()=>({mx:0,none:1}),clear(){}};return b},
+ inp:NOIN,
+ sim(s,each){const n=Math.round(s*60);for(let i=0;i<n;i++){g.frame(1/60,T.inp);if(each&&each(i,g))break}},
+ draw(w=1600,h=900,k=K){Art.V.w=w;Art.V.h=h;cv.width=w*k;cv.height=h*k;const x=cv.getContext('2d');x.scale(k,k);g.render(x);if(g.story&&g.story.over){x.save();g.story.over(x,w,h);x.restore()}return cv.toDataURL('image/jpeg',.85)},
+ sheet(shots,cols,w,h,k){},
+};
+Promise.all(['30px "Gochi Hand"','15px "Share Tech Mono"','900 40px Overpass','40px "Yuji Boku"','italic 19px "IM Fell English"'].map(f=>document.fonts.load(f,'Ab1'))).then(()=>{document.title='ready'});
+</script>

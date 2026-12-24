@@ -1,0 +1,7 @@
+export default async ({ page }) => {
+  const p = await page(); await p.step(.2); await p.evaluate(() => { Main.fresh(0); let n = 0; while (Game.cine && n++ < 6000) { if (n > 60) Game.story.skip(); Main.tick(1 / 60); } }); await p.step(1);
+  const meet = k => p.evaluate(k => { const g = Game, B = World.foe(k), me = g.me; g.co = []; g.boss = null; g.unseal(); g.cine = null; me.hp = me.max = 9999; me.x = (B.a[0] + B.a[1]) / 2 - 300; me.y = World.floorAt(me.x, B.y - 200, 40); me.ground = true; g.bring(g.bot); g.dirT = 1e9; g.save.bosses = []; g.meetBoss(k); return g.cine; }, k), st = () => p.evaluate(() => [Game.cine, 'shot', !!Game.shot, 'boss', !!Game.boss, Game.boss && Game.boss.live, 'arena', !!Game.arena, Game.me.state].join(' '));
+  let worst = 0; for (const k of await p.evaluate(() => [...Object.keys(World.BOSSES), ...Object.keys(World.DEMIS)])) { await meet(k); let t = 0; while (t < 30 && await p.evaluate(() => Game.cine === 'boss')) { await p.step(.25); t += .25; } worst = Math.max(worst, t); if (t > 15) console.log(k, t); } console.log('longest introduction', worst, 's');
+  await meet('scribble'); await p.step(1.5); await p.evaluate(() => { Game.boss = null; }); await p.step(.3); console.log('boss gone:', await st()); await p.step(8); console.log('  later  :', await st());
+  await meet('scribble'); await p.step(1.5); await p.evaluate(() => { Game.co = []; }); await p.step(27); console.log('routine lost:', await st());
+};
