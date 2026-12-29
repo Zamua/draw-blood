@@ -1,7 +1,7 @@
 // Stick figure rig: poses, clips, inverse kinematics, ragdoll and the drawing styles.
 // Rig space: units are roughly percent of body height, y points up, the figure faces +x.
 // Limb angles: 0 = straight down, 90 = forward, 180 = up, -90 = back.
-window.INAPP = () => navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;   // opened from its icon
+window.INAPP = () => !(document.fullscreenElement || document.webkitFullscreenElement) && (navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);   // opened from its icon
 (() => {
 'use strict';
 const D = Math.PI / 180, TAU = Math.PI * 2;
